@@ -12,6 +12,7 @@ const SONGS=[
   {id:'CHAOS_CONSTRUCT.mp3',file:BASE+'CHAOS_CONSTRUCT.mp3', name:'CHAOS CONSTRUCT', character:'Wemmbu'},
   {id:'BATTLE_UNDER_A_BROKEN_SKY.mp3',file:BASE+'BATTLE_UNDER_A_BROKEN_SKY.mp3', name:'BATTLE UNDER A BROKEN SKY', character:'Wemmbu'},
   {id:'The_Last_Cry_Of_The_Orbitals_2.mp3',file:BASE+'The_Last_Cry_Of_The_Orbitals_2.mp3', name:'THE LAST CRY OF THE ORBITALS (FAN MADE)', character:'Wemmbu'},
+  {id:'I_remixed_Playful_Massacre_and_Jaden_Mans_theme_song_together.mp3',file:BASE+'I_remixed_Playful_Massacre_and_Jaden_Mans_theme_song_together.mp3', name:'PLAYFUL MASSACRE x JADEN MAN THEME (FAN MADE REMIX)', character:'Wemmbu', characters:['Wemmbu','Jadenman']},
   {id:'FlameFrags_Official_Theme_Song.mp3',file:BASE+'FlameFrags_Official_Theme_Song.mp3', name:'FLAMEFRAGS OFFICIAL THEME SONG', character:'Flamefrags'},
   {id:'FlameFrags_2nd_Official_Theme_Song.mp3',file:BASE+'FlameFrags_2nd_Official_Theme_Song.mp3', name:'FLAMEFRAGS 2ND OFFICIAL THEME SONG', character:'Flamefrags'},
   {id:'Burn_the_Horizon_-_Music_for_FlameFrags.mp3',file:BASE+'Burn_the_Horizon_-_Music_for_FlameFrags.mp3', name:'BURN THE HORIZON', character:'Flamefrags'},
