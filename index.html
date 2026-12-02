@@ -97,7 +97,7 @@ input[type=range]{flex:1;accent-color:var(--ac);height:22px}
 <script src="pictures.js"></script>
 <script src="music.js"></script>
 <script>
-const BUILTIN=SONGS.map(s=>({id:s.id||s.file,name:s.name,cat:s.character,fav:false,src:s.file}));
+const BUILTIN=SONGS.map(s=>({id:s.id||s.file,name:s.name,cat:s.character,cats:s.characters||[s.character],fav:false,src:s.file}));
 const $=id=>document.getElementById(id), au=$('au');
 const IMG={};CHARACTERS.forEach(c=>IMG[c.name]=c.image);
 let ch=CHARACTERS[0].name;
@@ -120,7 +120,7 @@ let quiet=0;
  requestAnimationFrame(anim)})(0);
 const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const shown=()=>tab===FAV?tracks.filter(t=>t.fav):tab===ALL?tracks:tracks.filter(t=>t.cat===tab);
+const shown=()=>tab===FAV?tracks.filter(t=>t.fav):tab===ALL?tracks:tracks.filter(t=>t.cats.includes(tab));
 const cur=()=>tracks.find(t=>t.id===curId);
 function render(){
  $('tabs').innerHTML='';
@@ -132,7 +132,7 @@ function render(){
  if(!s.length)l.innerHTML='<div class="empty">'+(tab===FAV?'NO FAVOURITES YET — TAP ♥ ON A SONG':'NO SONGS HERE YET')+'</div>';
  s.forEach((t,i)=>{
   const d=document.createElement('div');d.className='tr'+(t.id===curId?' cur':'');
-  d.innerHTML='<span class="no">'+String(i+1).padStart(2,'0')+'</span><div class="n">'+esc(t.name)+'<br><small>'+esc(t.cat.toUpperCase())+'</small></div>';
+  d.innerHTML='<span class="no">'+String(i+1).padStart(2,'0')+'</span><div class="n">'+esc(t.name)+'<br><small>'+esc(t.cats.join(' + ').toUpperCase())+'</small></div>';
   const f=document.createElement('button');f.className='fav'+(t.fav?' on':'');f.textContent='♥';f.onclick=e=>{e.stopPropagation();tog(t)};
   d.appendChild(f);d.onclick=()=>play(t);l.appendChild(d)});
  const c=cur();$('pfav').classList.toggle('on',!!(c&&c.fav));
